@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basicontent</title>
+<meta name="description" content="Basicontent — we put people’s stories at the heart of business.">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" media="print" onload="this.media='all'">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --paper:#FBFAF7;
+    --paper-2:#F4F2ED;
+    --ink:#1A1917;
+    --body:#39352F;
+    --muted:#8C857A;
+    --line:rgba(26,25,23,.14);
+    --line-soft:rgba(26,25,23,.075);
+    --accent:#96774B;
+    --serif:"Newsreader",Georgia,"Times New Roman","Songti SC",serif;
+    --ease:cubic-bezier(.22,.61,.24,1);
+    --pad:clamp(20px,5vw,64px);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:17px;
+    line-height:1.8;
+    font-optical-sizing:auto;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:rgba(150,119,75,.2);}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad);}
+
+  /* ============ 页头 ============ */
+  .site-head{padding:clamp(52px,8vw,96px) 0 clamp(30px,4vw,44px);}
+  .brand{
+    margin:0;
+    text-align:center;
+    font-size:clamp(2.05rem,5.2vw,3.4rem);
+    font-weight:400;
+    letter-spacing:0;
+    line-height:1.12;
+    text-transform:uppercase;
+  }
+
+  /* ============ 左右结构 ============ */
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);
+    gap:clamp(34px,5vw,76px);
+    align-items:start;
+    padding-top:clamp(34px,4.4vw,54px);
+    padding-bottom:clamp(80px,11vw,136px);
+  }
+  .visual{position:sticky;top:30px;margin:0;}
+  .visual img{
+    width:100%;height:auto;
+    border:1px solid var(--line-soft);
+    background:var(--paper-2);
+  }
+
+  /* ============ 右侧三部分 ============ */
+  .panel-head{
+    appearance:none;background:none;border:0;width:100%;
+    display:block;
+    padding:26px 0 24px;margin:0;cursor:pointer;text-align:left;font:inherit;
+    color:var(--ink);
+    transition:color .35s var(--ease);
+  }
+  .panel-head:hover{color:var(--accent);}
+  .panel-title{
+    font-size:13px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;
+  }
+  .panel-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease);}
+  .panel[data-open="true"] .panel-body{grid-template-rows:1fr;}
+  .panel-inner{
+    overflow:hidden;min-height:0;
+    opacity:0;transform:translateY(6px);
+    transition:opacity .5s var(--ease),transform .6s var(--ease);
+  }
+  .panel[data-open="true"] .panel-inner{opacity:1;transform:none;}
+  .panel-pad{padding:4px 0 40px;}
+  .panels.no-anim .panel-body,.panels.no-anim .panel-inner{transition:none;}
+
+  .panel-inner p{
+    margin:0 0 1.05em;
+    font-size:16.5px;
+    line-height:1.85;
+    color:var(--body);
+    max-width:58ch;
+  }
+  .panel-inner p:last-child{margin-bottom:0;}
+
+  /* How We Help You */
+  .stage{padding:0;margin-bottom:clamp(30px,3.4vw,40px);}
+  .stage:last-of-type{margin-bottom:0;padding-bottom:6px;}
+  .stage .no{
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    display:block;margin-bottom:12px;
+  }
+  .stage .do-label{
+    display:block;margin:1.15em 0 .55em;
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  .stage ul{list-style:none;margin:0;padding:0;}
+  .stage li{
+    font-size:16.5px;line-height:1.85;color:var(--body);
+    padding:2px 0 2px 17px;position:relative;
+  }
+  .stage li::before{
+    content:"";position:absolute;left:0;top:.86em;width:7px;height:1px;background:var(--line);
+  }
+
+  /* Contact 表单 */
+  .form{margin-top:4px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .field{display:flex;flex-direction:column;margin-bottom:22px;}
+  .field label{
+    font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+  }
+  .field input,.field textarea{
+    appearance:none;background:transparent;border:0;border-bottom:1px solid var(--line);
+    border-radius:0;padding:7px 0 9px;margin:0;
+    font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.6;
+    transition:border-color .4s var(--ease);
+  }
+  .field textarea{resize:vertical;min-height:92px;}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(140,133,122,.6);font-style:italic;}
+  .field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--ink);}
+  .form-foot{margin-top:8px;}
+  .send{
+    appearance:none;cursor:pointer;font-family:var(--serif);
+    padding:13px 40px;background:transparent;color:var(--ink);
+    border:1px solid var(--ink);
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+    transition:background .4s var(--ease),color .4s var(--ease);
+  }
+  .send:hover{background:var(--ink);color:var(--paper);}
+  .form-note{font-size:14px;color:var(--muted);margin:16px 0 0;font-style:italic;}
+
+  /* ============ 弹出信息 ============ */
+  .modal{
+    position:fixed;inset:0;z-index:60;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    background:rgba(250,249,246,.88);
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+    opacity:0;visibility:hidden;
+    transition:opacity .45s var(--ease),visibility .45s var(--ease);
+  }
+  .modal[data-show="true"]{opacity:1;visibility:visible;}
+  .modal-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:clamp(36px,5vw,56px) clamp(30px,5vw,60px);
+    max-width:520px;width:100%;text-align:center;
+    transform:translateY(12px) scale(.985);
+    transition:transform .5s var(--ease);
+  }
+  .modal[data-show="true"] .modal-card{transform:none;}
+  .modal-card .tag{
+    display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;
+  }
+  .modal-card h2{
+    margin:0;font-size:clamp(1.32rem,2.5vw,1.6rem);font-weight:500;letter-spacing:0;line-height:1.45;
+  }
+  .modal-card p{margin:12px 0 0;font-size:14.5px;line-height:1.8;color:var(--muted);font-style:italic;}
+  .modal-close{
+    appearance:none;cursor:pointer;font-family:var(--serif);margin-top:28px;
+    background:transparent;border:1px solid var(--line);color:var(--ink);
+    padding:11px 30px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease);
+  }
+  .modal-close:hover{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+
+  /* ============ 入场 ============ */
+  .rise{opacity:1;transform:none;}
+  .js .rise{opacity:0;transform:translateY(14px);}
+  .js.ready .rise{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  .js.ready .d1{transition-delay:.05s;}
+  .js.ready .d2{transition-delay:.18s;}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:32px;}
+    .visual{position:static;top:auto;}
+    .panel-head{padding:21px 0;}
+    .form-row{grid-template-columns:1fr;gap:0;}
+  }
+  @media (max-width:560px){
+    .panel-pad{padding-bottom:34px;}
+    .panel-inner p{font-size:16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition-duration:.001s !important;animation-duration:.001s !important;}
+    .rise{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 页头：品牌居中 ===== -->
+<header class="site-head">
+  <div class="wrap">
+    <h1 class="brand rise d1">Basicontent</h1>
+  </div>
+</header>
+
+<!-- ===== 左图 · 右三部分 ===== -->
+<main class="layout wrap">
+  <div class="visual rise d2">
+    <figure style="margin:0;">
+      <img src="assets/world-map.jpg" alt="A wooden world map pinned with places — countries, oceans, compass, sailboats and aeroplanes.">
+    </figure>
+  </div>
+
+  <div class="panels">
+
+    <!-- About -->
+    <section class="panel" id="about" data-open="true">
+      <button class="panel-head" type="button" aria-expanded="true" aria-controls="about-body">
+        <span class="panel-title">About</span>
+      </button>
+      <div class="panel-body" id="about-body">
+        <div class="panel-inner">
+          <div class="panel-pad">
+            <p>Stories first.</p>
+            <p>Out of every story comes a business.</p>
+            <p>We put people’s stories at the heart of business. We see business as more than the movement of products across markets.</p>
+            <p>It is an exchange of ideas, knowledge, products, experiences, cultures and perspectives between people.</p>
+            <p>Story → Ideas → Creation → Exchange → New Stories</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Help You -->
+    <section class="panel" id="how" data-open="false">
+      <button class="panel-head" type="button" aria-expanded="false" aria-controls="how-body">
+        <span class="panel-title">How We Help You</span>
+      </button>
+      <div class="panel-body" id="how-body">
+        <div class="panel-inner">
+          <div class="panel-pad">
+
+            <section class="stage">
+              <span class="no">01 — You</span>
+              <p>Every journey starts with you.</p>
+              <p>You, your idea, your business, your ambition. We listen, learn and understand what you bring and where you want to go.</p>
+            </section>
+
+            <section class="stage">
+              <span class="no">02 — Shape</span>
+              <p>We uncover what makes you distinctive and turn your ideas into a clear story, positioning and strategy.</p>
+              <span class="do-label">What we do</span>
+              <ul>
+                <li>Products and brand positioning</li>
+                <li>Creative concepts and business ideas</li>
+                <li>Story-led business development and trade positioning</li>
+              </ul>
+            </section>
+
+            <section class="stage">
+              <span class="no">03 — Discover &amp; Connect</span>
+              <p>We turn ideas into action through content, market development and cross-border connections.</p>
+              <span class="do-label">What we do</span>
+              <ul>
+                <li>Market communication and promotion</li>
+                <li>Business representation and market development</li>
+                <li>International buyer and supplier connections</li>
+                <li>Product sourcing and identification</li>
+                <li>Partnerships and cross-border collaborations</li>
+              </ul>
+            </section>
+
+            <section class="stage">
+              <span class="no">04 — Next</span>
+              <p>Every exchange opens a new possibility.</p>
+              <p>Come with a Story. Leave with a Story.</p>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="panel" id="contact" data-open="false">
+      <button class="panel-head" type="button" aria-expanded="false" aria-controls="contact-body">
+        <span class="panel-title">Contact</span>
+      </button>
+      <div class="panel-body" id="contact-body">
+        <div class="panel-inner">
+          <div class="panel-pad">
+            <form class="form" id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="firstName">First Name</label>
+                  <input id="firstName" name="firstName" type="text" placeholder="First name" required>
+                </div>
+                <div class="field">
+                  <label for="secondName">Second Name</label>
+                  <input id="secondName" name="secondName" type="text" placeholder="Second name">
+                </div>
+              </div>
+              <div class="field">
+                <label for="email">Your Email</label>
+                <input id="email" name="email" type="email" placeholder="name@example.com" required>
+              </div>
+              <div class="field">
+                <label for="subtitle">Subtitle</label>
+                <input id="subtitle" name="subtitle" type="text" placeholder="What is this about?">
+              </div>
+              <div class="field">
+                <label for="text">Text</label>
+                <textarea id="text" name="text" rows="4" placeholder="Tell me your story."></textarea>
+              </div>
+              <div class="form-foot">
+                <button class="send" type="submit">Send</button>
+              </div>
+              <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ===== 弹出信息 ===== -->
+<div class="modal" id="sent-modal" role="dialog" aria-modal="true" aria-labelledby="sent-title" aria-hidden="true">
+  <div class="modal-card">
+    <span class="tag">Basicontent</span>
+    <h2 id="sent-title">Your Message Has Been Sent</h2>
+    <p>Thank you for writing. I’ll be in touch soon.</p>
+    <button class="modal-close" type="button" data-close>Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var panelBox = document.querySelector('.panels');
+
+  function openPanel(id, instant){
+    if (instant && panelBox) panelBox.classList.add('no-anim');
+    panels.forEach(function(p){
+      var isTarget = p.id === id;
+      p.setAttribute('data-open', isTarget ? 'true' : 'false');
+      p.querySelector('.panel-head').setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+    });
+    if (instant && panelBox){
+      void panelBox.offsetHeight;
+      window.requestAnimationFrame(function(){
+        panelBox.classList.remove('no-anim');
+      });
+    }
+  }
+
+  panels.forEach(function(p){
+    p.querySelector('.panel-head').addEventListener('click', function(){
+      var isOpen = p.getAttribute('data-open') === 'true';
+      if (isOpen){
+        p.setAttribute('data-open','false');
+        this.setAttribute('aria-expanded','false');
+      } else {
+        openPanel(p.id);
+      }
+    });
+  });
+
+  /* ---- 表单 ---- */
+  var form = document.getElementById('contact-form');
+  var note = document.getElementById('form-note');
+  var modal = document.getElementById('sent-modal');
+  var lastFocus = null;
+
+  function showModal(){
+    lastFocus = document.activeElement;
+    modal.setAttribute('data-show','true');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    var btn = modal.querySelector('[data-close]');
+    if (btn) btn.focus();
+  }
+  function hideModal(){
+    modal.setAttribute('data-show','false');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  if (form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      note.textContent = '';
+      var first = form.querySelector('#firstName');
+      var mail = form.querySelector('#email');
+      var ok = true;
+      [first, mail].forEach(function(el){
+        var valid = el.value.trim().length > 0;
+        if (el === mail && valid){
+          valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+        }
+        el.style.borderBottomColor = valid ? '' : '#B4674F';
+        if (!valid && ok){ el.focus(); ok = false; }
+      });
+      if (!ok){
+        note.textContent = 'Please add your name and a valid email address.';
+        return;
+      }
+      form.reset();
+      showModal();
+    });
+  }
+
+  if (modal){
+    modal.addEventListener('click', function(e){
+      if (e.target === modal || e.target.hasAttribute('data-close')) hideModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && modal.getAttribute('data-show') === 'true') hideModal();
+    });
+  }
+
+  /* ---- 入场 ---- */
+  window.requestAnimationFrame(function(){
+    document.documentElement.classList.add('ready');
+  });
+})();
+</script>
+</body>
+</html>
