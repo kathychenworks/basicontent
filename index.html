@@ -73,7 +73,7 @@
   .panel-head{
     appearance:none;background:none;border:0;width:100%;
     display:block;
-    padding:26px 0 24px;margin:0;cursor:pointer;text-align:left;font:inherit;
+    padding:46px 0 16px;margin:0;cursor:pointer;text-align:left;font:inherit;
     color:var(--ink);
     transition:color .35s var(--ease);
   }
@@ -193,7 +193,7 @@
   @media (max-width:900px){
     .layout{grid-template-columns:1fr;gap:32px;}
     .visual{position:static;top:auto;}
-    .panel-head{padding:21px 0;}
+    .panel-head{padding:34px 0 12px;}
     .form-row{grid-template-columns:1fr;gap:0;}
   }
   @media (max-width:560px){
@@ -227,8 +227,8 @@
   <div class="panels">
 
     <!-- About -->
-    <section class="panel" id="about" data-open="true">
-      <button class="panel-head" type="button" aria-expanded="true" aria-controls="about-body">
+    <section class="panel" id="about" data-open="false">
+      <button class="panel-head" type="button" aria-expanded="false" aria-controls="about-body">
         <span class="panel-title">About</span>
       </button>
       <div class="panel-body" id="about-body">
