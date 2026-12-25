@@ -137,6 +137,7 @@
   .field textarea{resize:vertical;min-height:92px;}
   .field input::placeholder,.field textarea::placeholder{color:rgba(140,133,122,.6);font-style:italic;}
   .field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--ink);}
+  .botcheck{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;}
   .form-foot{margin-top:8px;}
   .send{
     appearance:none;cursor:pointer;font-family:var(--serif);
@@ -146,6 +147,7 @@
     transition:background .4s var(--ease),color .4s var(--ease);
   }
   .send:hover{background:var(--ink);color:var(--paper);}
+  .send:disabled{opacity:.55;cursor:default;}
   .form-note{font-size:14px;color:var(--muted);margin:16px 0 0;font-style:italic;}
 
   /* ============ 弹出信息 ============ */
@@ -302,32 +304,43 @@
       <div class="panel-body" id="contact-body">
         <div class="panel-inner">
           <div class="panel-pad">
-            <form class="form" id="contact-form" novalidate>
+            <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+
+              <!-- Web3Forms：把下面的 value 换成你自己的 Access Key -->
+              <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+              <input type="hidden" name="from_name" value="Basicontent Website">
+              <input type="hidden" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
+
               <div class="form-row">
                 <div class="field">
                   <label for="firstName">First Name</label>
-                  <input id="firstName" name="firstName" type="text" placeholder="First name" required>
+                  <input id="firstName" name="first_name" type="text" placeholder="First name" required>
                 </div>
                 <div class="field">
                   <label for="secondName">Second Name</label>
-                  <input id="secondName" name="secondName" type="text" placeholder="Second name">
+                  <input id="secondName" name="second_name" type="text" placeholder="Second name">
                 </div>
               </div>
+
               <div class="field">
-                <label for="email">Your Email</label>
+                <label for="email">Email</label>
                 <input id="email" name="email" type="email" placeholder="name@example.com" required>
               </div>
+
               <div class="field">
-                <label for="subtitle">Subtitle</label>
-                <input id="subtitle" name="subtitle" type="text" placeholder="What is this about?">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="What is this about?">
               </div>
+
               <div class="field">
-                <label for="text">Text</label>
-                <textarea id="text" name="text" rows="4" placeholder="Tell me your story."></textarea>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Tell me your story." required></textarea>
               </div>
+
               <div class="form-foot">
                 <button class="send" type="submit">Send</button>
               </div>
+
               <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -342,7 +355,7 @@
 <div class="modal" id="sent-modal" role="dialog" aria-modal="true" aria-labelledby="sent-title" aria-hidden="true">
   <div class="modal-card">
     <span class="tag">Basicontent</span>
-    <h2 id="sent-title">Your Message Has Been Sent</h2>
+    <h2 id="sent-title">Your message has been sent.</h2>
     <p>Thank you for writing. I’ll be in touch soon.</p>
     <button class="modal-close" type="button" data-close>Close</button>
   </div>
@@ -402,13 +415,22 @@
   }
 
   if (form){
+    var submitBtn = form.querySelector('.send');
+    var btnLabel = submitBtn ? submitBtn.textContent : '';
+    var sending = false;
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      if (sending) return;
       note.textContent = '';
+
+      // 简单校验：名字、邮箱、正文
       var first = form.querySelector('#firstName');
       var mail = form.querySelector('#email');
+      var msg = form.querySelector('#message');
       var ok = true;
-      [first, mail].forEach(function(el){
+
+      [first, mail, msg].forEach(function(el){
         var valid = el.value.trim().length > 0;
         if (el === mail && valid){
           valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
@@ -416,12 +438,43 @@
         el.style.borderBottomColor = valid ? '' : '#B4674F';
         if (!valid && ok){ el.focus(); ok = false; }
       });
+
       if (!ok){
-        note.textContent = 'Please add your name and a valid email address.';
+        note.textContent = 'Please add your name, a valid email address and a message.';
         return;
       }
-      form.reset();
-      showModal();
+
+      sending = true;
+      if (submitBtn){
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(data){ return { res: res, data: data }; }); })
+      .then(function(r){
+        if (r.res.ok && r.data && r.data.success !== false){
+          form.reset();
+          [first, mail, msg].forEach(function(el){ el.style.borderBottomColor = ''; });
+          showModal();
+        } else {
+          note.textContent = (r.data && r.data.message) ? r.data.message : 'Something went wrong. Please try again.';
+        }
+      })
+      .catch(function(){
+        note.textContent = 'Network error. Please try again, or write to kchen@basicontent.com.';
+      })
+      .then(function(){
+        sending = false;
+        if (submitBtn){
+          submitBtn.disabled = false;
+          submitBtn.textContent = btnLabel;
+        }
+      });
     });
   }
 
